@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Z世代就业偏好与行业选择数据洞察</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<style>
+:root{--bg:#fdfaf2;--sf:#ffffff;--sf2:#f7f4eb;--sf3:#efebdf;--gold:#c09000;--teal:#0d9488;--coral:#e11d48;--violet:#7c3aed;--pink:#db2777;--sky:#0284c7;--lime:#65a30d;--t1:#1a1c1e;--tm:#4a4d51;--td:#94a3b8;--border:rgba(0,0,0,.08)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans SC',sans-serif;background:var(--bg);color:var(--t1);line-height:1.7;overflow-x:hidden}
+
+/* ===== PROGRESS BAR ===== */
+.pbar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--pink),var(--sky));z-index:9999;width:0;transition:width .08s}
+
+/* ===== SPLASH ===== */
+#splash{position:fixed;inset:0;z-index:1000;background:var(--bg);display:flex;align-items:center;justify-content:center;transition:opacity .8s cubic-bezier(.4,0,.2,1),transform .8s cubic-bezier(.4,0,.2,1);overflow:hidden}
+#splash.out{opacity:0;transform:scale(1.1);pointer-events:none}
+#splash-video{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:0.8}
+.splash-overlay{position:absolute;inset:0;background:rgba(253,250,242,.45);backdrop-filter:blur(8px);z-index:1}
+.splash-bg{position:absolute;inset:0;overflow:hidden;z-index:2;pointer-events:none}
+.sb{position:absolute;border-radius:50%;filter:blur(100px);transition:transform .3s ease-out}
+.sb1{width:500px;height:500px;background:rgba(240,192,64,.12);top:-120px;left:-120px;animation:floatA 10s ease-in-out infinite}
+.sb2{width:600px;height:600px;background:rgba(78,205,196,.08);bottom:-180px;right:-180px;animation:floatB 12s ease-in-out infinite}
+.sb3{width:350px;height:350px;background:rgba(167,139,250,.1);top:40%;left:55%;animation:floatA 14s ease-in-out infinite reverse}
+.sb4{width:280px;height:280px;background:rgba(244,114,182,.07);top:20%;right:20%;animation:floatB 9s ease-in-out infinite}
+@keyframes floatA{0%,100%{transform:translate(0,0)}50%{transform:translate(40px,-30px)}}
+@keyframes floatB{0%,100%{transform:translate(0,0)}50%{transform:translate(-30px,40px)}}
+.splash-card{position:relative;z-index:10;text-align:center;padding:3rem;max-width:480px}
+.cube-scene{width:110px;height:110px;margin:0 auto 2.5rem;perspective:500px}
+.cube{width:100%;height:100%;position:relative;transform-style:preserve-3d;animation:cubeR 14s linear infinite}
+.cube:hover{animation-play-state:paused}
+.cf{position:absolute;width:110px;height:110px;display:flex;align-items:center;justify-content:center;font-size:2.8rem;background:rgba(0,0,0,.02);border:1px solid rgba(0,0,0,.05);border-radius:18px;backdrop-filter:blur(12px)}
+.cf-f{transform:rotateY(0deg) translateZ(55px)}.cf-b{transform:rotateY(180deg) translateZ(55px)}
+.cf-r{transform:rotateY(90deg) translateZ(55px)}.cf-l{transform:rotateY(-90deg) translateZ(55px)}
+.cf-t{transform:rotateX(90deg) translateZ(55px)}.cf-bt{transform:rotateX(-90deg) translateZ(55px)}
+@keyframes cubeR{from{transform:rotateX(-18deg) rotateY(0)}to{transform:rotateX(-18deg) rotateY(360deg)}}
+.sp-title{font-family:'Noto Serif SC',serif;font-size:2.3rem;font-weight:900;margin-bottom:.8rem;line-height:1.4;color:var(--t1);display:block}
+.sp-title .line1{background:linear-gradient(135deg,var(--gold),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.sp-title .line2{background:linear-gradient(135deg,var(--sky),var(--teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.sp-title .g{background:linear-gradient(135deg,#7dd3fc,#38bdf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.sp-cursor{display:inline-block;width:2px;height:1.8rem;background:var(--gold);margin-left:2px;animation:blink .8s step-end infinite;vertical-align:text-bottom}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.sp-sub{font-size:.88rem;color:var(--tm);margin-bottom:2.2rem;line-height:1.8;opacity:0;animation:fadeUp .6s ease 2.5s forwards}
+.sp-stats{display:flex;gap:1rem;justify-content:center;margin-bottom:2.5rem;opacity:0;animation:fadeUp .6s ease 3s forwards}
+.sp-st{background:rgba(0,0,0,.02);border:1px solid var(--border);border-radius:10px;padding:.8rem 1.2rem;min-width:100px}
+.sp-st .v{font-family:'Noto Serif SC',serif;font-weight:900;font-size:1.5rem}
+.sp-st:nth-child(1) .v{color:var(--coral)}.sp-st:nth-child(2) .v{color:var(--teal)}.sp-st:nth-child(3) .v{color:var(--violet)}
+.sp-st .l{font-size:.7rem;color:var(--tm);margin-top:.2rem}
+.sp-btn{display:inline-flex;align-items:center;gap:.6rem;padding:.85rem 2.5rem;background:linear-gradient(135deg,var(--gold),#e0a820);color:#ffffff;font-family:'Noto Sans SC',sans-serif;font-size:.95rem;font-weight:700;border:none;border-radius:50px;cursor:pointer;letter-spacing:.05em;transition:all .3s ease;box-shadow:0 4px 25px rgba(192,144,0,.3);opacity:0;animation:fadeUp .6s ease 2.5s forwards}
+.sp-btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 8px 35px rgba(192,144,0,.45)}
+.sp-btn:active{transform:scale(.97)}
+
+/* ===== NAV ===== */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:.7rem 2rem;background:rgba(253,250,242,.8);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);transition:box-shadow .3s;opacity:0;pointer-events:none}
+nav.show{opacity:1;pointer-events:auto}
+nav.scrolled{box-shadow:0 4px 40px rgba(0,0,0,.1)}
+.nav-in{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-family:'Noto Serif SC',serif;font-weight:900;font-size:.95rem;color:var(--gold);letter-spacing:.08em}
+.nav-links{display:flex;gap:1rem}
+.nav-links a{color:var(--tm);text-decoration:none;font-size:.78rem;transition:color .2s;position:relative}
+.nav-links a:hover{color:var(--gold)}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:2px;background:var(--gold);transition:width .3s}
+.nav-links a:hover::after{width:100%}
+
+#main{display:none}
+#main.show{display:block}
+.ctr{max-width:1100px;margin:0 auto;padding:0 2rem;position:relative;z-index:1}
+
+/* ===== HERO MINI ===== */
+.hero-m{padding:7rem 0 3rem;text-align:center}
+.hero-m .badge{display:inline-block;padding:.3rem 1rem;border:1px solid rgba(192,144,0,.35);color:var(--gold);font-size:.7rem;letter-spacing:.15em;border-radius:2px;margin-bottom:1.5rem}
+.hero-m h1{font-family:'Noto Serif SC',serif;font-size:clamp(1.8rem,4vw,3rem);font-weight:900;line-height:1.25;margin-bottom:1rem}
+.hero-m h1 .g{background:linear-gradient(135deg,var(--gold),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-m .desc{color:var(--tm);font-size:.95rem;max-width:600px;margin:0 auto;line-height:1.9}
+
+/* ===== KPI ===== */
+.kpi-sec{padding:2rem 0 4rem}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.kpi{background:var(--sf);border:1px solid var(--border);border-radius:10px;padding:1.4rem 1.2rem;position:relative;overflow:hidden;opacity:0;transform:translateY(25px);transition:all .7s cubic-bezier(.16,1,.3,1)}
+.kpi.show{opacity:1;transform:none}
+.kpi::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.kpi:nth-child(1)::before{background:var(--gold)}.kpi:nth-child(2)::before{background:var(--teal)}.kpi:nth-child(3)::before{background:var(--coral)}.kpi:nth-child(4)::before{background:var(--violet)}
+.kpi:hover{transform:translateY(-3px);box-shadow:0 8px 30px rgba(0,0,0,.1)}
+.kpi .kl{font-size:.75rem;color:var(--tm);margin-bottom:.4rem}.kpi .kv{font-family:'Noto Serif SC',serif;font-size:1.9rem;font-weight:900}
+.kpi:nth-child(1) .kv{color:var(--gold)}.kpi:nth-child(2) .kv{color:var(--teal)}.kpi:nth-child(3) .kv{color:var(--coral)}.kpi:nth-child(4) .kv{color:var(--violet)}
+.kpi .kc{font-size:.7rem;color:var(--td);margin-top:.3rem}.kpi .kc .up{color:var(--teal)}.kpi .kc .dn{color:var(--coral)}
+
+/* ===== SECTION ===== */
+.sec{padding:4rem 0 3rem;opacity:0;transform:translateY(35px);transition:all .9s cubic-bezier(.16,1,.3,1)}
+.sec.show{opacity:1;transform:none}
+.sec-hd{margin-bottom:2rem;padding-bottom:1.2rem;border-bottom:1px solid var(--border)}
+.sec-icons{display:flex;gap:1rem;margin-bottom:2rem;justify-content:center}
+.sec-icon{font-size:2.5rem;opacity:.7;transition:all .3s ease;filter:drop-shadow(0 2px 4px rgba(0,0,0,.08))}
+.sec-icon:hover{opacity:1;transform:scale(1.15) rotate(5deg)}
+.sec-n{font-family:'Noto Serif SC',serif;font-size:.8rem;color:var(--gold);letter-spacing:.12em;margin-bottom:.4rem}
+.sec-t{font-family:'Noto Serif SC',serif;font-size:1.55rem;font-weight:700;margin-bottom:.4rem}
+.sec-d{color:var(--tm);font-size:.9rem;max-width:700px;line-height:1.8}
+
+/* ===== CHART BOX ===== */
+.cb{background:var(--sf);border:1px solid var(--border);border-radius:12px;padding:1.4rem;overflow:hidden;transition:box-shadow .3s;height:100%}
+.cb-full{background:var(--sf);border:1px solid var(--border);border-radius:12px;padding:1.8rem;overflow:hidden;transition:box-shadow .3s;margin-bottom:2rem}
+.cb:hover{box-shadow:0 6px 30px rgba(0,0,0,.08)}
+.cb canvas{max-height:320px}
+.cb-title{text-align:center;font-size:.85rem;color:var(--tm);margin-top:1rem;padding-top:.8rem;border-top:1px solid var(--border);font-weight:500}
+/* ===== KEY FINDINGS ===== */
+.key-findings{background:var(--sf);border:1px solid var(--border);border-radius:12px;padding:1.2rem;display:flex;flex-direction:column;height:100%}
+.kf-title{font-size:1.05rem;font-weight:700;color:var(--tl);margin-bottom:.8rem;display:flex;align-items:center;gap:.4rem}
+.kf-list{flex:1;display:flex;flex-direction:column;gap:.6rem;overflow:hidden}
+.kf-item{display:flex;align-items:center;gap:.6rem;padding:.6rem .8rem;border-radius:8px;background:linear-gradient(135deg,rgba(56,189,248,.06),rgba(56,189,248,.02));transition:all .3s}
+.kf-item:hover{background:linear-gradient(135deg,rgba(56,189,248,.1),rgba(56,189,248,.05));transform:translateX(3px)}
+.kf-icon{font-size:1.25rem;flex-shrink:0}
+.kf-content{flex:1;min-width:0}
+.kf-label{font-size:.78rem;color:var(--tm);margin-bottom:.1rem}
+.kf-value{font-size:1.15rem;font-weight:700;color:var(--sky);font-family:'Inter',sans-serif}
+.kf-desc{font-size:.72rem;color:var(--tc);margin-top:.05rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
+.g21{display:grid;grid-template-columns:1.8fr 1fr;gap:1.4rem}
+.ins{background:var(--sf);border:1px solid var(--border);border-radius:12px;padding:1.8rem;display:flex;flex-direction:column;justify-content:center}
+.ins .il{font-size:.72rem;color:var(--gold);letter-spacing:.1em;margin-bottom:.7rem}
+.ins .in{font-family:'Noto Serif SC',serif;font-size:2.5rem;font-weight:900;margin:.2rem 0}
+.ins .it{font-size:.9rem;line-height:1.85}
+
+/* ===== CONCLUSION ===== */
+.cc{background:linear-gradient(135deg,var(--sf),var(--sf2));border-left:3px solid var(--gold);border-radius:0 12px 12px 0;padding:1.8rem 2rem;margin-top:2rem;opacity:0;transform:translateY(20px);transition:all .7s ease}
+.cc.show{opacity:1;transform:none}
+.cc .ct{font-family:'Noto Serif SC',serif;font-weight:700;font-size:1rem;margin-bottom:.7rem;display:flex;align-items:center;gap:.5rem}
+.cc .ct::before{content:'💡';font-size:1.1rem}
+.cc .cb-text{color:var(--tm);font-size:.88rem;line-height:1.95}
+.cc .cb-text strong{color:var(--t1);font-weight:600}
+
+/* ===== STORY CARD ===== */
+.story-card{margin:3rem 0;opacity:0;transform:translateY(30px);transition:all .8s cubic-bezier(.16,1,.3,1)}
+.story-card.show{opacity:1;transform:none}
+.sc-inner{position:relative;background:var(--sf);border:1px solid var(--border);border-radius:16px;padding:2.5rem 2.2rem;overflow:hidden}
+.sc-inner::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--pink))}
+.sc-quote-mark{position:absolute;top:1.5rem;right:2rem;font-size:6rem;line-height:1;color:rgba(0,0,0,.03);font-family:'Noto Serif SC',serif;pointer-events:none}
+.sc-person{display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem}
+.sc-avatar{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0}
+.sc-info .sc-name{font-weight:700;font-size:.95rem}
+.sc-info .sc-tag{font-size:.72rem;color:var(--tm);margin-top:.15rem}
+.sc-quote{font-size:1.05rem;line-height:2;color:var(--t1);position:relative;padding-left:1.2rem;border-left:2px solid var(--gold)}
+.sc-quote em{font-style:normal;color:var(--gold);font-weight:600}
+.sc-footnote{margin-top:1.2rem;font-size:.75rem;color:var(--td);text-align:right}
+.sc-footnote::before{content:'— ';}
+
+/* ===== STAT SHOWCASE ===== */
+.stat-showcase{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;margin-bottom:2rem}
+.stat-card{background:var(--sf);border:1px solid var(--border);border-radius:12px;padding:1.6rem 1.2rem;text-align:center;position:relative;overflow:hidden;opacity:0;transform:translateY(25px);transition:all .7s cubic-bezier(.16,1,.3,1)}
+.stat-card.show{opacity:1;transform:none}
+.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.stat-card:nth-child(1)::before{background:var(--gold)}.stat-card:nth-child(2)::before{background:var(--teal)}
+.stat-card:nth-child(3)::before{background:var(--sky)}.stat-card:nth-child(4)::before{background:var(--violet)}
+.stat-card:nth-child(5)::before{background:var(--coral)}
+.stat-card:hover{transform:translateY(-5px);box-shadow:0 10px 35px rgba(0,0,0,.1)}
+.stat-card .sc-label2{font-size:.72rem;color:var(--tm);margin-bottom:.8rem;line-height:1.4}
+.stat-card .sc-values{display:flex;flex-direction:column;gap:.4rem}
+.stat-card .sc-row{display:flex;align-items:baseline;justify-content:center;gap:.5rem}
+.stat-card .sc-year{font-size:.7rem;color:var(--td);min-width:3.2rem;text-align:right}
+.stat-card .sc-val{font-family:'Noto Serif SC',serif;font-weight:900;font-size:1.3rem}
+.stat-card:nth-child(1) .sc-val{color:var(--gold)}.stat-card:nth-child(2) .sc-val{color:var(--teal)}
+.stat-card:nth-child(3) .sc-val{color:var(--sky)}.stat-card:nth-child(4) .sc-val{color:var(--violet)}
+.stat-card:nth-child(5) .sc-val{color:var(--coral)}
+.stat-card .sc-arrow{font-size:.9rem;margin-top:.6rem}
+.stat-card .sc-arrow .up{color:var(--teal)}.stat-card .sc-arrow .dn{color:var(--coral)}.stat-card .sc-arrow .flat{color:var(--tm)}
+.stat-card .sc-delta{font-size:.68rem;margin-top:.2rem}
+.stat-card .sc-delta .up{color:var(--teal)}.stat-card .sc-delta .dn{color:var(--coral)}
+
+/* ===== RACE BARS ===== */
+.race{display:flex;flex-direction:column;gap:.85rem}
+.ri{display:grid;grid-template-columns:2rem 10rem 1fr 4.5rem;align-items:center;gap:.7rem;opacity:0;transform:translateX(-25px);transition:all .7s cubic-bezier(.16,1,.3,1)}
+.ri.show{opacity:1;transform:none}
+.ri-rk{font-family:'Noto Serif SC',serif;font-size:1.15rem;font-weight:900;color:var(--td)}
+.ri-lb{font-weight:500;font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ri-trk{height:28px;background:rgba(0,0,0,.03);border-radius:14px;overflow:hidden}
+.ri-br{height:100%;border-radius:14px;width:0;transition:width 1.6s cubic-bezier(.16,1,.3,1);display:flex;align-items:center;justify-content:flex-end;padding-right:.7rem}
+.ri-vl{font-family:'Noto Serif SC',serif;font-weight:700;font-size:.95rem;text-align:right}
+
+/* ===== CITY RANKING ===== */
+.rank-list{list-style:none}
+.rank-item{display:flex;align-items:center;gap:.7rem;padding:.75rem 0;border-bottom:1px solid var(--border);opacity:0;transform:translateX(-18px);transition:all .5s ease}
+.rank-item.show{opacity:1;transform:none}
+.rank-item:last-child{border-bottom:none}
+.rank-n{font-family:'Noto Serif SC',serif;font-weight:900;font-size:1.15rem;width:1.6rem;text-align:center;color:var(--td)}
+.rank-item:nth-child(1) .rank-n{color:var(--gold)}.rank-item:nth-child(2) .rank-n{color:var(--teal)}.rank-item:nth-child(3) .rank-n{color:var(--violet)}
+.rank-city{font-weight:500;font-size:.85rem;min-width:2.2rem}
+.rank-bw{flex:1;height:7px;background:rgba(0,0,0,.03);border-radius:4px;overflow:hidden}
+.rank-b{height:100%;border-radius:4px;width:0;transition:width 1.2s cubic-bezier(.16,1,.3,1)}
+.rank-v{font-family:'Noto Serif SC',serif;font-weight:700;font-size:.9rem;min-width:3.5rem;text-align:right}
+
+/* ===== DATA SOURCE ===== */
+.ds-sec{padding:4rem 0}
+.ds-sec .sec-t{margin-bottom:1.5rem}
+.ds-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1rem}
+.ds-card{background:var(--sf);border:1px solid var(--border);border-radius:10px;padding:1.2rem 1.4rem;transition:all .3s}
+.ds-card:hover{border-color:rgba(240,192,64,.3);transform:translateY(-2px)}
+.ds-card .ds-org{font-weight:700;font-size:.9rem;color:var(--gold);margin-bottom:.4rem}
+.ds-card .ds-list{list-style:none;display:flex;flex-direction:column;gap:.3rem}
+.ds-card .ds-list li{font-size:.8rem;color:var(--tm);line-height:1.6;padding-left:1rem;position:relative}
+.ds-card .ds-list li::before{content:'›';position:absolute;left:0;color:var(--gold)}
+
+/* ===== FINAL SUMMARY ===== */
+.final-summary{padding:5rem 0 3rem;opacity:0;transform:translateY(40px);transition:all 1s cubic-bezier(.16,1,.3,1)}
+.final-summary.show{opacity:1;transform:none}
+.fs-title{font-family:'Noto Serif SC',serif;font-size:1.6rem;font-weight:900;text-align:center;margin-bottom:.6rem}
+.fs-title .g{background:linear-gradient(135deg,var(--gold),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.fs-sub{color:var(--tm);font-size:.9rem;text-align:center;max-width:560px;margin:0 auto 2.5rem;line-height:1.8}
+.fs-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem;margin-bottom:2.5rem}
+.fs-item{background:var(--sf);border:1px solid var(--border);border-radius:12px;padding:1.6rem;position:relative;overflow:hidden;transition:all .3s}
+.fs-item:hover{border-color:rgba(240,192,64,.3);transform:translateY(-3px)}
+.fs-item::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.fs-item:nth-child(1)::before{background:var(--gold)}.fs-item:nth-child(2)::before{background:var(--coral)}
+.fs-item:nth-child(3)::before{background:var(--teal)}.fs-item:nth-child(4)::before{background:var(--violet)}
+.fs-item:nth-child(5)::before{background:var(--pink)}.fs-item:nth-child(6)::before{background:var(--sky)}
+.fs-item .fi-num{font-family:'Noto Serif SC',serif;font-size:.72rem;color:var(--td);letter-spacing:.1em;margin-bottom:.6rem}
+.fs-item .fi-tt{font-weight:700;font-size:.95rem;margin-bottom:.5rem;line-height:1.5}
+.fs-item:nth-child(1) .fi-tt{color:var(--gold)}.fs-item:nth-child(2) .fi-tt{color:var(--coral)}
+.fs-item:nth-child(3) .fi-tt{color:var(--teal)}.fs-item:nth-child(4) .fi-tt{color:var(--violet)}
+.fs-item:nth-child(5) .fi-tt{color:var(--pink)}.fs-item:nth-child(6) .fi-tt{color:var(--sky)}
+.fs-item .fi-desc{font-size:.82rem;color:var(--tm);line-height:1.75}
+.fs-closing{background:linear-gradient(135deg,var(--sf),var(--sf2));border:1px solid var(--border);border-radius:14px;padding:2.5rem;text-align:center}
+.fs-closing p{font-size:.95rem;color:var(--tm);line-height:2;max-width:650px;margin:0 auto}
+.fs-closing p strong{color:var(--t1)}
+
+/* ===== BACK COVER ===== */
+#backcover{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}
+#backcover .bc-bg{position:absolute;inset:0}
+.bcb{position:absolute;border-radius:50%;filter:blur(100px)}
+.bcb1{width:400px;height:400px;background:rgba(240,192,64,.08);top:10%;left:10%;animation:floatA 12s ease-in-out infinite}
+.bcb2{width:500px;height:500px;background:rgba(78,205,196,.06);bottom:10%;right:10%;animation:floatB 14s ease-in-out infinite}
+.bcb3{width:300px;height:300px;background:rgba(167,139,250,.07);top:50%;left:50%;animation:floatA 10s ease-in-out infinite reverse}
+.bc-content{position:relative;z-index:2;max-width:680px;padding:2rem}
+.bc-thx{font-family:'Noto Serif SC',serif;font-size:clamp(2rem,5vw,4rem);font-weight:900;margin-bottom:1rem}
+.bc-thx .g{background:linear-gradient(135deg,var(--gold),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.bc-en{font-size:clamp(1rem,2.5vw,1.6rem);color:var(--td);font-weight:300;letter-spacing:.2em;margin-bottom:2.5rem}
+.bc-summary{background:rgba(0,0,0,.02);border:1px solid var(--border);border-radius:14px;padding:2rem;margin-bottom:2.5rem;text-align:left}
+.bc-summary h3{font-family:'Noto Serif SC',serif;font-size:1rem;color:var(--gold);margin-bottom:1rem;letter-spacing:.08em}
+.bc-summary ul{list-style:none;display:flex;flex-direction:column;gap:.7rem}
+.bc-summary li{font-size:.85rem;color:var(--tm);line-height:1.7;padding-left:1.2rem;position:relative}
+.bc-summary li::before{content:'';position:absolute;left:0;top:.6rem;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.bc-brand{font-family:'Noto Serif SC',serif;font-size:.8rem;color:var(--td);letter-spacing:.15em;margin-top:2rem}
+.bc-top{display:inline-flex;align-items:center;gap:.4rem;padding:.6rem 1.5rem;border:1px solid var(--border);border-radius:30px;color:var(--tm);text-decoration:none;font-size:.78rem;margin-top:2rem;transition:all .3s;cursor:pointer;background:none}
+.bc-top:hover{border-color:var(--gold);color:var(--gold)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+
+/* ===== INTERACTIVE VOTE ===== */
+.vote-options{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:1rem}
+.vote-card{background:linear-gradient(135deg,var(--sf),var(--sf2));border:1.5px solid var(--border);border-radius:18px;padding:2rem 1.5rem;text-align:center;cursor:pointer;transition:all .4s cubic-bezier(.16,1,.3,1);position:relative;overflow:hidden}
+.vote-card::before{content:'';position:absolute;top:0;left:0;right:0;height:0;background:linear-gradient(90deg,var(--gold),var(--pink));transition:height .4s;opacity:.08}
+.vote-card:hover{transform:translateY(-8px);box-shadow:0 16px 50px rgba(0,0,0,.1);border-color:rgba(240,192,64,.4)}
+.vote-card:hover::before{height:100%}
+.vote-card.selected{border-color:var(--gold);background:linear-gradient(135deg,rgba(240,192,64,.08),rgba(240,192,64,.02));transform:scale(1.03);box-shadow:0 12px 40px rgba(240,192,64,.15)}
+.vote-card.selected .vote-btn{background:var(--gold);color:#fff}
+.vote-icon{font-size:2.8rem;margin-bottom:1rem;display:block;transition:transform .4s}
+.vote-card:hover .vote-icon{transform:scale(1.15) rotate(-5deg)}
+.vote-title{font-family:'Noto Serif SC',serif;font-weight:700;font-size:1.15rem;margin-bottom:.6rem;color:var(--t1)}
+.vote-desc{font-size:.82rem;color:var(--tm);line-height:1.7;margin-bottom:1.4rem}
+.vote-btn{display:inline-block;padding:.55rem 2rem;border:1.5px solid var(--border);border-radius:30px;font-size:.82rem;font-weight:600;color:var(--tm);transition:all .3s;background:transparent;pointer-events:none}
+.vote-result{margin-top:2.5rem;padding:2rem 2.5rem;background:linear-gradient(135deg,var(--sf),var(--sf2));border:1.5px solid var(--border);border-radius:18px;animation:fadeUp .6s cubic-bezier(.16,1,.3,1)}
+.vr-insight{text-align:center;margin-bottom:2rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border)}
+.vr-insight .vr-tag{display:inline-block;padding:.4rem 1rem;border-radius:20px;font-size:.78rem;font-weight:600;margin-bottom:.8rem}
+.vr-insight .vr-tag.kaoyan{background:rgba(56,189,248,.1);color:var(--sky)}.vr-insight .vr-tag.tizhi{background:rgba(240,192,64,.1);color:var(--gold)}.vr-insight .vr-tag.jiuye{background:rgba(78,205,196,.1);color:var(--teal)}
+.vr-insight h3{font-family:'Noto Serif SC',serif;font-size:1.3rem;margin-bottom:.6rem}
+.vr-insight p{color:var(--tm);font-size:.9rem;line-height:1.8;max-width:600px;margin:0 auto}
+.vr-bars{display:flex;flex-direction:column;gap:1.2rem;max-width:600px;margin:0 auto}
+.vr-item{display:grid;grid-template-columns:8rem 1fr 3.5rem;align-items:center;gap:1rem}
+.vr-label{font-size:.85rem;font-weight:600;color:var(--t1);display:flex;align-items:center;gap:.4rem}
+.vr-track{height:14px;background:rgba(0,0,0,.04);border-radius:7px;overflow:hidden}
+.vr-bar{height:100%;border-radius:7px;width:0;transition:width 1.2s cubic-bezier(.16,1,.3,1)}
+.vr-pct{font-family:'Noto Serif SC',serif;font-weight:700;font-size:1rem;color:var(--t1);text-align:right}
+.vr-note{text-align:center;font-size:.72rem;color:var(--td);margin-top:1.5rem}
+.vr-reset{display:block;margin:1.5rem auto 0;padding:.6rem 2rem;border:1.5px solid var(--border);border-radius:30px;background:transparent;color:var(--tm);font-size:.85rem;font-weight:600;cursor:pointer;transition:all .3s}
+.vr-reset:hover{border-color:var(--gold);color:var(--gold)}
+
+/* ===== CAREER QUIZ ===== */
+.quiz-wrap{max-width:720px;margin:0 auto}
+.quiz-progress{height:5px;background:rgba(0,0,0,.06);border-radius:3px;margin-bottom:2rem;overflow:hidden}
+.quiz-bar{height:100%;background:linear-gradient(90deg,var(--gold),var(--pink));border-radius:3px;width:25%;transition:width .5s cubic-bezier(.16,1,.3,1)}
+.quiz-steps{position:relative;min-height:380px}
+.quiz-step{position:absolute;top:0;left:0;right:0;opacity:0;transform:translateX(40px);pointer-events:none;transition:all .5s cubic-bezier(.16,1,.3,1)}
+.quiz-step.active{opacity:1;transform:none;pointer-events:auto}
+.quiz-step.prev{opacity:0;transform:translateX(-40px);pointer-events:none}
+.quiz-q{font-family:'Noto Serif SC',serif;font-size:1.25rem;font-weight:700;margin-bottom:1.5rem;color:var(--t1);text-align:center}
+.quiz-opts{display:flex;flex-direction:column;gap:.9rem}
+.quiz-opt{display:flex;align-items:center;gap:1rem;padding:1.1rem 1.4rem;background:linear-gradient(135deg,var(--sf),var(--sf2));border:1.5px solid var(--border);border-radius:14px;cursor:pointer;transition:all .35s cubic-bezier(.16,1,.3,1)}
+.quiz-opt:hover{border-color:rgba(240,192,64,.5);transform:translateX(8px);box-shadow:0 6px 25px rgba(0,0,0,.08)}
+.quiz-opt:active{transform:translateX(8px) scale(.98)}
+.qo-icon{font-size:1.6rem;flex-shrink:0}
+.qo-t{font-size:.92rem;font-weight:600;color:var(--t1)}
+.quiz-result{margin-top:1rem;animation:fadeUp .7s cubic-bezier(.16,1,.3,1)}
+.qr-card{background:linear-gradient(135deg,var(--sf),var(--sf2));border:1.5px solid var(--border);border-radius:20px;padding:2.5rem 2rem;text-align:center;max-width:560px;margin:0 auto}
+.qr-icon{font-size:3.5rem;margin-bottom:1rem}
+.qr-type{font-family:'Noto Serif SC',serif;font-size:1.5rem;font-weight:900;margin-bottom:.8rem}
+.qr-type.tizhi{color:var(--gold)}.qr-type.dachang{color:var(--sky)}.qr-type.ziyou{color:var(--pink)}.qr-type.chuangye{color:var(--violet)}
+.qr-desc{color:var(--tm);font-size:.9rem;line-height:1.85;margin-bottom:1.2rem}
+.qr-tags{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-bottom:1.5rem}
+.qr-tag{display:inline-block;padding:.35rem .9rem;border-radius:20px;font-size:.78rem;font-weight:600}
+.qr-tag.tizhi{background:rgba(240,192,64,.1);color:var(--gold)}.qr-tag.dachang{background:rgba(56,189,248,.1);color:var(--sky)}
+.qr-tag.ziyou{background:rgba(219,39,119,.1);color:var(--pink)}.qr-tag.chuangye{background:rgba(124,58,237,.1);color:var(--violet)}
+.qr-cts{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem;text-align:left}
+.qr-ct{background:rgba(0,0,0,.02);border-radius:12px;padding:1rem 1.2rem}
+.qr-ctn{font-size:.72rem;color:var(--td);margin-bottom:.3rem;letter-spacing:.05em}
+.qr-ctv{font-size:.88rem;font-weight:600;color:var(--t1)}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+  .kpi-grid{grid-template-columns:repeat(2,1fr)}
+  .g2,.g21{grid-template-columns:1fr}
+  .ri{grid-template-columns:1.8rem 6rem 1fr 4rem}.ri-trk{height:22px}
+  nav .nav-links{display:none}
+  .sp-stats{flex-direction:column;align-items:center}
+  .stat-showcase{grid-template-columns:repeat(2,1fr)}
+  .fs-grid{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .kpi-grid{grid-template-columns:1fr}
+  .ctr{padding:0 1rem}
+  .cb{padding:1.2rem}
+  .ds-grid{grid-template-columns:1fr}
+  .ri{grid-template-columns:1.5rem 4.5rem 1fr 3.5rem;font-size:.8rem}
+  .ri-trk{height:18px}
+  .splash-card{padding:1.5rem}
+  .stat-showcase{grid-template-columns:1fr}
+  .sc-inner{padding:1.8rem 1.4rem}
+  .vote-options{grid-template-columns:1fr}
+  .vote-card{padding:1.6rem 1.2rem}
+  .vr-item{grid-template-columns:5.5rem 1fr 2.8rem;gap:.6rem}
+  .vr-label{font-size:.75rem}
+  .vote-result{padding:1.5rem 1rem}
+  .quiz-q{font-size:1.05rem}
+  .quiz-opt{padding:.9rem 1rem}
+  .qo-icon{font-size:1.3rem}
+  .qo-t{font-size:.85rem}
+  .qr-card{padding:1.8rem 1.2rem}
+  .qr-icon{font-size:2.8rem}
+  .qr-type{font-size:1.25rem}
+  .qr-cts{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="pbar" id="pBar"></div>
+
+<!-- ==================== SPLASH ==================== -->
+<div id="splash">
+  <video id="splash-video" autoplay muted loop playsinline>
+    <source src="素材.mp4" type="video/mp4">
+  </video>
+  <div class="splash-overlay"></div>
+  <div class="splash-bg">
+    <div class="sb sb1"></div><div class="sb sb2"></div>
+    <div class="sb sb3"></div><div class="sb sb4"></div>
+  </div>
+  <div class="splash-card">
+    <div class="cube-scene">
+      <div class="cube">
+        <div class="cf cf-f">📊</div><div class="cf cf-b">🏙️</div>
+        <div class="cf cf-r">🤖</div><div class="cf cf-l">📈</div>
+        <div class="cf cf-t">💼</div><div class="cf cf-bt">🎓</div>
+      </div>
+    </div>
+    <div class="sp-title"><span class="line1" id="typewriter1"></span><span class="line2" id="typewriter2"></span><span class="sp-cursor" id="cursor"></span></div>
+    <p class="sp-sub">解码 Z 世代就业去向、雇主偏好、新兴职业与城市选择的深层变化</p>
+    <div class="sp-stats">
+      <div class="sp-st"><div class="v">36.2%</div><div class="l">预计就业率</div></div>
+      <div class="sp-st"><div class="v">24.4%</div><div class="l">升学率</div></div>
+      <div class="sp-st"><div class="v">89%</div><div class="l">追求意义感</div></div>
+    </div>
+    <button class="sp-btn" id="enterBtn">开始探索 →</button>
+  </div>
+</div>
+
+<!-- ==================== MAIN ==================== -->
+<div id="main">
+
+<nav id="mNav">
+  <div class="nav-in">
+    <div class="nav-logo">DATA PULSE</div>
+    <div class="nav-links">
+      <a href="#s1">就业去向</a><a href="#s2">雇主偏好</a><a href="#s3">新兴职业</a>
+      <a href="#s4">行业TOP5</a><a href="#s5">城市等级</a><a href="#s6">满意度</a>
+      <a href="#vote">互动投票</a><a href="#quiz">倾向测试</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero-m ctr">
+  <span class="badge">DATA PULSE · 2025 年度深度报告</span>
+  <h1><span class="g">从"求稳"到"追心"</span>：Z世代职业流向背后的隐形逻辑</h1>
+  <p class="desc">基于 2023–2025 届毕业生全样本数据，涵盖就业去向、雇主类型、新兴职业兴趣、行业偏好、城市选择与满意度六大维度。</p>
+</header>
+
+<!-- KPI -->
+<section class="kpi-sec"><div class="ctr"><div class="kpi-grid" id="kpiGrid">
+  <div class="kpi"><div class="kl">2025届单位就业率（预计）</div><div class="kv" data-c="36.2" data-s="%">0</div><div class="kc"><span class="dn">▼ 19.3pp</span> 较2024届</div></div>
+  <div class="kpi"><div class="kl">2025届国内升学率（预计）</div><div class="kv" data-c="24.4" data-s="%">0</div><div class="kc"><span class="up">▲ 17.9pp</span> 较2024届</div></div>
+  <div class="kpi"><div class="kl">慢就业 / 待就业率</div><div class="kv" data-c="10.3" data-s="%">0</div><div class="kc"><span class="dn">▼ 8.8pp</span> 较2024届</div></div>
+  <div class="kpi"><div class="kl">最看重：社会价值与意义感</div><div class="kv" data-c="89" data-s="%">0</div><div class="kc">求职核心诉求 Top 1</div></div>
+</div></div></section>
+
+<!-- ===== S1 就业去向 ===== -->
+<section class="sec" id="s1"><div class="ctr">
+  <div class="sec-hd">
+    <div class="sec-n">01 / 就业去向</div>
+    <h2 class="sec-t">近几年毕业生就业去向分析（2023–2025）</h2>
+    <p class="sec-d">三年间就业结构发生剧烈变化：升学飙升、自由职业翻倍、传统就业急剧收缩。</p>
+  </div>
+  <div class="sec-icons">
+    <span class="sec-icon">📊</span>
+    <span class="sec-icon">📈</span>
+    <span class="sec-icon">📉</span>
+  </div>
+  <div class="g2">
+    <div class="cb"><canvas id="cEmploymentTrend"></canvas><div class="cb-title">毕业生就业去向趋势（2023-2025）</div></div>
+    <div class="key-findings">
+      <h3 class="kf-title">🔍 核心发现</h3>
+      <div class="kf-list">
+        <div class="kf-item">
+          <div class="kf-icon">📉</div>
+          <div class="kf-content">
+            <div class="kf-label">单位就业骤降</div>
+            <div class="kf-value">-21.3pp</div>
+            <div class="kf-desc">从57.5%降至36.2%</div>
+          </div>
+        </div>
+        <div class="kf-item">
+          <div class="kf-icon">📈</div>
+          <div class="kf-content">
+            <div class="kf-label">国内升学飙升</div>
+            <div class="kf-value">+19.5pp</div>
+            <div class="kf-desc">增幅近5倍，达24.4%</div>
+          </div>
+        </div>
+        <div class="kf-item">
+          <div class="kf-icon">💼</div>
+          <div class="kf-content">
+            <div class="kf-label">自由职业增长</div>
+            <div class="kf-value">+2.0pp</div>
+            <div class="kf-desc">短视频、直播拓宽渠道</div>
+          </div>
+        </div>
+        <div class="kf-item">
+          <div class="kf-icon">✈️</div>
+          <div class="kf-content">
+            <div class="kf-label">出国/境回暖</div>
+            <div class="kf-value">2.5%</div>
+            <div class="kf-desc">从低点0.7%回升</div>
+          </div>
+        </div>
+        <div class="kf-item">
+          <div class="kf-icon">⏳</div>
+          <div class="kf-content">
+            <div class="kf-label">慢就业率回落</div>
+            <div class="kf-value">-8.6pp</div>
+            <div class="kf-desc">从18.9%降至10.3%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="story-card"><div class="sc-inner">
+    <div class="sc-quote-mark">"</div>
+    <div class="sc-person">
+      <div class="sc-avatar" style="background:linear-gradient(135deg,rgba(78,205,196,.2),rgba(78,205,196,.05));border:1px solid rgba(78,205,196,.3)">📚</div>
+      <div class="sc-info"><div class="sc-name">小林，2024届 · 某211高校计算机专业</div><div class="sc-tag">选择考研 · 现为某985高校研一学生</div></div>
+    </div>
+    <div class="sc-quote">大三秋招投了<em>60多份简历</em>，只拿到3个面试，最后0个offer。身边同学一半都在考研，图书馆从早到晚满座。我想与其去一家随时可能裁员的小公司，不如<em>再花三年提升学历</em>，给自己多一层保障。现在研一了，同届有24%的人都做了同样的选择。</div>
+    <div class="sc-footnote">个体案例，供叙事参考</div>
+  </div></div>
+  <div class="cc"><div class="ct">结论：国内升学走高、自由职业翻倍、传统就业收缩、出国降温</div>
+  <div class="cb-text">2023至2025届毕业生就业去向呈现四大结构性变化：<strong>其一，国内升学率从4.9%飙升至24.4%</strong>（预计），增幅近5倍，"考研热"与"学历通胀"相互推动，越来越多毕业生选择"先深造、再就业"作为应对策略。<strong>其二，自由职业率从13.2%稳步升至15.2%</strong>，短视频、直播、自媒体等灵活就业渠道持续拓宽，个体经济成为吸纳就业的重要力量。<strong>其三，单位就业率从57.5%断崖式下滑至36.2%</strong>（预计），传统就业通道明显收窄，招聘市场的供需矛盾进一步加剧。<strong>其四，出国/境率在2024届降至0.7%的历史低点</strong>后，2025届小幅回升至2.5%，整体呈降温态势，国际形势与留学成本是主要影响因素。</div></div>
+</div></section>
+
+<!-- ===== S2 雇主偏好 ===== -->
+<section class="sec" id="s2"><div class="ctr">
+  <div class="sec-hd">
+    <div class="sec-n">02 / 雇主偏好</div>
+    <h2 class="sec-t">应届毕业生期望就业企业类型趋势（2020–2025）</h2>
+    <p class="sec-d">五年间企业类型偏好发生根本性转变，"求稳"成为主旋律。</p>
+  </div>
+  <div class="sec-icons">
+    <span class="sec-icon">🏛️</span>
+    <span class="sec-icon">🏢</span>
+    <span class="sec-icon">🏭</span>
+  </div>
+  <div class="g2">
+    <div class="cb"><canvas id="cRadar"></canvas><div class="cb-title">Z世代雇主类型偏好对比（2020 vs 2024）</div></div>
+    <div class="cb"><canvas id="cLine"></canvas><div class="cb-title">热门新兴职业岗位增长率（2023-2024）</div></div>
+  </div>
+  <div class="story-card"><div class="sc-inner">
+    <div class="sc-quote-mark">"</div>
+    <div class="sc-person">
+      <div class="sc-avatar" style="background:linear-gradient(135deg,rgba(240,192,64,.2),rgba(240,192,64,.05));border:1px solid rgba(240,192,64,.3)">🏛️</div>
+      <div class="sc-info"><div class="sc-name">阿萌，2025届 · 某双一流高校法学专业</div><div class="sc-tag">正在备考公务员 · 家在二线城市</div></div>
+    </div>
+    <div class="sc-quote">大四上学期，我们班<em>40个人里有32个在考公</em>。爸妈说，去律所太累、去企业不稳定，不如考个编制，一辈子安安稳稳。我也去了一家互联网公司实习过，但看到隔壁组<em>三个月裁了两轮人</em>，我果断回来刷行测了。现在每天早上六点起床，晚上十一点半睡觉，目标：省会城市法院。</div>
+    <div class="sc-footnote">个体案例，供叙事参考</div>
+  </div></div>
+  <div class="cc"><div class="ct">结论：国企+体制内成首选，民企外企吸引力下滑</div>
+  <div class="cb-text">从2020年到2025年（预计），毕业生对企业类型的偏好发生根本性转变：<strong>国企偏好从36.6%稳步升至47.7%</strong>，五年增长11.1个百分点，"稳"字当头。<strong>国家机关/事业单位从5.6%飙升至27.6%</strong>，增幅接近5倍，"考公考编"热潮持续深化，公务员岗位竞争比屡创新高。与之形成鲜明对比的是，<strong>民营企业偏好从25.1%腰斩至10.7%</strong>，缩水过半，中小企业招人难问题日益突出；<strong>三资企业（外企）从18.3%下降至13.6%</strong>，外企的薪资优势与本土企业差距缩小、地缘政治因素叠加，使其吸引力持续走低。这一趋势反映出Z世代在经济不确定性下对"稳定"与"安全感"的强烈诉求。</div></div>
+</div></section>
+
+<!-- ===== S3 新兴职业 ===== -->
+<section class="sec" id="s3"><div class="ctr">
+  <div class="sec-hd">
+    <div class="sec-n">03 / 新兴职业</div>
+    <h2 class="sec-t">Z世代想从事的新兴职业 TOP（2025）</h2>
+    <p class="sec-d">情感陪伴类领跑，AI新职业与生活体验类紧随其后。</p>
+  </div>
+  <div class="sec-icons">
+    <span class="sec-icon">🤖</span>
+    <span class="sec-icon">💡</span>
+    <span class="sec-icon">🎨</span>
+  </div>
+  <div class="race" id="raceCareer">
+    <div class="ri"><div class="ri-rk">01</div><div class="ri-lb">心理健康/情感陪伴类</div><div class="ri-trk"><div class="ri-br" data-w="100" style="background:linear-gradient(90deg,rgba(255,107,107,.1),var(--coral))"></div></div><div class="ri-vl" style="color:var(--coral)">40%</div></div>
+    <div class="ri"><div class="ri-rk">02</div><div class="ri-lb">生活体验类</div><div class="ri-trk"><div class="ri-br" data-w="71" style="background:linear-gradient(90deg,rgba(240,192,64,.1),var(--gold))"></div></div><div class="ri-vl" style="color:var(--gold)">28.3%</div></div>
+    <div class="ri"><div class="ri-rk">03</div><div class="ri-lb">AI相关新职业</div><div class="ri-trk"><div class="ri-br" data-w="65" style="background:linear-gradient(90deg,rgba(56,189,248,.1),var(--sky))"></div></div><div class="ri-vl" style="color:var(--sky)">25.9%</div></div>
+    <div class="ri"><div class="ri-rk">04</div><div class="ri-lb">灵活服务类</div><div class="ri-trk"><div class="ri-br" data-w="57" style="background:linear-gradient(90deg,rgba(167,139,250,.1),var(--violet))"></div></div><div class="ri-vl" style="color:var(--violet)">22.6%</div></div>
+    <div class="ri"><div class="ri-rk">05</div><div class="ri-lb">内容创作类</div><div class="ri-trk"><div class="ri-br" data-w="55" style="background:linear-gradient(90deg,rgba(78,205,196,.1),var(--teal))"></div></div><div class="ri-vl" style="color:var(--teal)">21.8%</div></div>
+    <div class="ri"><div class="ri-rk">06</div><div class="ri-lb">自律监督/成长陪伴类</div><div class="ri-trk"><div class="ri-br" data-w="24" style="background:linear-gradient(90deg,rgba(244,114,182,.1),var(--pink))"></div></div><div class="ri-vl" style="color:var(--pink)">9.4%</div></div>
+  </div>
+  <div class="story-card"><div class="sc-inner">
+    <div class="sc-quote-mark">"</div>
+    <div class="sc-person">
+      <div class="sc-avatar" style="background:linear-gradient(135deg,rgba(56,189,248,.2),rgba(56,189,248,.05));border:1px solid rgba(56,189,248,.3)">🤖</div>
+      <div class="sc-info"><div class="sc-name">阿泽，2025届 · 某一本院校数字媒体专业</div><div class="sc-tag">正在学习AI提示词工程 · 兼职做宠物寄养</div></div>
+    </div>
+    <div class="sc-quote">我本科学的是数字媒体，去年看到<em>提示词工程师</em>这个职业突然火了，AI公司开出的薪资比传统设计师高出50%。我花了三个月自学prompt engineering，现在一边在小红书分享AI教程、一边帮客户调试AI工作流。周末我还做<em>宠物寄养</em>，两只猫一个月能赚三四千。我觉得未来不一定是"找一份工作"，而是<em>把好几种喜欢的事拼在一起</em>。</div>
+    <div class="sc-footnote">个体案例，供叙事参考</div>
+  </div></div>
+  <div class="cc"><div class="ct">结论：情感陪伴领跑，AI新职业与生活体验类紧随其后</div>
+  <div class="cb-text">Z世代对新兴职业展现出浓厚兴趣，排名前三的分别是：<strong>心理健康/情感陪伴类（40%）</strong>，包括解忧师、心理咨询师、陪诊师等，折射出年轻人对情感消费与精神健康的高度重视；<strong>生活体验类（28.3%）</strong>，如菜品体验官、酒店试睡员、旅行达人，反映出Z世代"把生活变成职业"的价值取向；<strong>AI相关新职业（25.9%）</strong>，涵盖AI训练师、提示词工程师、数字人运营等，体现了技术变革对职业生态的深刻重塑。此外，灵活服务类（22.6%）和内容创作类（21.8%）保持较高关注度，而自律监督/成长陪伴类（9.4%）虽排名靠后但市场增长潜力不容忽视，"陪伴经济"正在成为新蓝海。</div></div>
+</div></section>
+
+<!-- ===== S4 行业TOP5 ===== -->
+<section class="sec" id="s4"><div class="ctr">
+  <div class="sec-hd">
+    <div class="sec-n">04 / 行业 TOP5</div>
+    <h2 class="sec-t">2024届期望行业 TOP5</h2>
+    <p class="sec-d">IT一枝独秀，政府机构跃升第二，文体传媒成女性热门选择。</p>
+  </div>
+  <div class="sec-icons">
+    <span class="sec-icon">💻</span>
+    <span class="sec-icon">📺</span>
+    <span class="sec-icon">🏦</span>
+  </div>
+  <div class="race" id="raceTop5">
+    <div class="ri"><div class="ri-rk">01</div><div class="ri-lb">IT/通信/电子/互联网</div><div class="ri-trk"><div class="ri-br" data-w="100" style="background:linear-gradient(90deg,rgba(56,189,248,.1),var(--sky))"></div></div><div class="ri-vl" style="color:var(--sky)">26.4%</div></div>
+    <div class="ri"><div class="ri-rk">02</div><div class="ri-lb">政府/非盈利机构</div><div class="ri-trk"><div class="ri-br" data-w="36" style="background:linear-gradient(90deg,rgba(78,205,196,.1),var(--teal))"></div></div><div class="ri-vl" style="color:var(--teal)">9.4%</div></div>
+    <div class="ri"><div class="ri-rk">03</div><div class="ri-lb">文化/传媒/娱乐/体育</div><div class="ri-trk"><div class="ri-br" data-w="34" style="background:linear-gradient(90deg,rgba(244,114,182,.1),var(--pink))"></div></div><div class="ri-vl" style="color:var(--pink)">8.9%</div></div>
+    <div class="ri"><div class="ri-rk">04</div><div class="ri-lb">汽车/生产/加工/制造</div><div class="ri-trk"><div class="ri-br" data-w="31" style="background:linear-gradient(90deg,rgba(240,192,64,.1),var(--gold))"></div></div><div class="ri-vl" style="color:var(--gold)">8.2%</div></div>
+    <div class="ri"><div class="ri-rk">05</div><div class="ri-lb">金融/银行/保险/证券</div><div class="ri-trk"><div class="ri-br" data-w="26" style="background:linear-gradient(90deg,rgba(167,139,250,.1),var(--violet))"></div></div><div class="ri-vl" style="color:var(--violet)">6.9%</div></div>
+  </div>
+  <div class="story-card"><div class="sc-inner">
+    <div class="sc-quote-mark">"</div>
+    <div class="sc-person">
+      <div class="sc-avatar" style="background:linear-gradient(135deg,rgba(244,114,182,.2),rgba(244,114,182,.05));border:1px solid rgba(244,114,182,.3)">🎬</div>
+      <div class="sc-info"><div class="sc-name">小鱼，2024届 · 某传媒大学新闻学专业</div><div class="sc-tag">全职自媒体博主 · 粉丝12万</div></div>
+    </div>
+    <div class="sc-quote">大二开始做短视频，拍校园美食探店，没想到<em>一条视频涨了三万粉</em>。毕业时有两家MCN找我签约，但我不想被束缚，就自己单干。现在全平台<em>12万粉丝</em>，靠广告和带货月收入八千到一万五不等。不算多，但每天<em>做自己喜欢的内容</em>，比坐在格子间里写PPT快乐多了。我身边很多女生同学都想做自媒体，这个行业的女性占比高达21%，我们正在改写传媒行业的性别版图。</div>
+    <div class="sc-footnote">个体案例，供叙事参考</div>
+  </div></div>
+  <div class="cc"><div class="ct">结论：IT一枝独秀，体制内跃升第二，文体传媒成女性热门选择</div>
+  <div class="cb-text">2024届期望行业TOP5呈现明显的头部集中效应：<strong>IT/通信/电子/互联网以26.4%遥遥领先</strong>，数字化与AI浪潮持续推高技术岗位需求。<strong>政府/非盈利机构以9.4%跃升至第二位</strong>，折射出"考公"热潮向行业偏好的全面渗透，体制内就业已从"退路"变为"首选"。<strong>文化/传媒/娱乐/体育总体8.9%，但女性群体高达21%</strong>，性别差异极为显著，内容生态、自媒体运营等岗位对女性从业者展现出独特吸引力。<strong>汽车/生产/加工/制造占8.2%</strong>，受新能源产业链扩张驱动，"新制造"正在改写传统制造业的就业图景。<strong>金融/银行/保险/证券以6.9%位列第五</strong>，较前几年有所回落，行业降薪与监管趋严是主要影响因素。</div></div>
+</div></section>
+
+<!-- ===== S5 城市等级 ===== -->
+<section class="sec" id="s5"><div class="ctr">
+  <div class="sec-hd">
+    <div class="sec-n">05 / 城市等级</div>
+    <h2 class="sec-t">应届毕业生签约工作所在的城市等级（2024年）</h2>
+    <p class="sec-d">三大梯队趋于均衡，二线城市正在快速崛起。</p>
+  </div>
+  <div class="sec-icons">
+    <span class="sec-icon">🏙️</span>
+    <span class="sec-icon">🌆</span>
+    <span class="sec-icon">🏘️</span>
+  </div>
+  <div class="g2">
+    <div class="cb"><canvas id="cCity"></canvas><div class="cb-title">应届毕业生签约工作所在的城市等级（2024年）</div></div>
+    <div class="ins">
+      <div class="il">梯队对比</div>
+      <div class="in" style="color:var(--violet)">1.6pp</div>
+      <div class="it">一线（27%）、二线（26.5%）、三线及以下（25.4%）三大梯队最大差距仅<strong>1.6个百分点</strong>，城市人才竞争进入"均势时代"。</div>
+    </div>
+  </div>
+  <div class="cc"><div class="ct">结论：三大梯队趋于均衡，二线城市崛起</div>
+  <div class="cb-text">2024年应届毕业生签约工作所在城市等级分布趋于高度均衡：<strong>一线城市（北上广深）占27%，二线城市（杭州、成都、苏州、南京等）占26.5%，三线及以下城市占25.4%</strong>，三个梯队之间最大差距仅1.6个百分点。这一格局打破了此前"毕业生扎堆一线城市"的传统认知。二线城市正在快速缩小与一线城市的差距，<strong>"新一线"城市凭借较低的生活成本、日趋完善的产业生态和积极的人才引进政策</strong>，正成为越来越多毕业生的优先选择。成都、杭州、武汉等城市的人才净流入持续增长，城市间的"人才争夺战"进入白热化阶段。</div></div>
+</div></section>
+
+<!-- ===== S6 城市满意度 ===== -->
+<section class="sec" id="s6"><div class="ctr">
+  <div class="sec-hd">
+    <div class="sec-n">06 / 城市满意度</div>
+    <h2 class="sec-t">就业满意度 TOP 8 城市（2024届本科毕业生）</h2>
+    <p class="sec-d">新一线城市满意度超越部分传统一线城市。</p>
+  </div>
+  <div class="sec-icons">
+    <span class="sec-icon">⭐</span>
+    <span class="sec-icon">😊</span>
+    <span class="sec-icon">🎯</span>
+  </div>
+  <div class="g2">
+    <div class="cb"><canvas id="cSat"></canvas><div class="cb-title">不同城市等级应届毕业生就业满意度（2024年）</div></div>
+    <div style="padding:1rem 0">
+      <div style="font-size:.8rem;color:var(--tm);margin-bottom:1rem;font-weight:500">满意度排名</div>
+      <ul class="rank-list" id="rankList"></ul>
+    </div>
+  </div>
+  <div class="story-card"><div class="sc-inner">
+    <div class="sc-quote-mark">"</div>
+    <div class="sc-person">
+      <div class="sc-avatar" style="background:linear-gradient(135deg,rgba(167,139,250,.2),rgba(167,139,250,.05));border:1px solid rgba(167,139,250,.3)">🏙️</div>
+      <div class="sc-info"><div class="sc-name">阿宁，2024届 · 某985高校金融专业</div><div class="sc-tag">从上海跳槽到杭州 · 某互联网金融公司</div></div>
+    </div>
+    <div class="sc-quote">毕业时我第一选择是上海，陆家嘴光鲜亮丽。但干了一年，<em>房租占工资的40%</em>，每天通勤一个半小时，周末只想瘫在床上。后来跳到杭州，工资只降了10%，但<em>房租直接砍半</em>，骑车15分钟到公司，下班还能去西湖边跑步。杭州的<em>人才补贴直接发了三万</em>，办户口也比上海容易太多。我终于理解了，满意度不等于薪资，<em>生活质量才是真正的薪水</em>。</div>
+    <div class="sc-footnote">个体案例，供叙事参考</div>
+  </div></div>
+  <div class="cc"><div class="ct">结论：新一线超越部分一线，宜居+机会+政策成优势</div>
+  <div class="cb-text">2024届本科毕业生就业满意度TOP8城市排名中，<strong>上海（85.9%）和北京（84.8%）依然位居前两位</strong>，凭借完善的基础设施、丰富的就业机会和国际化氛围保持领先。但引人注目的是，<strong>杭州（81.9%）、宁波（81.5%）已超越深圳（79.5%）和广州（79.7%）</strong>，<strong>苏州（80.7%）和南京（80.5%）</strong>同样表现亮眼。新一线城市凭借宜居的生活环境、蓬勃的产业机遇和极具竞争力的人才引进政策，正在对传统一线城市形成有力挑战。"逃离北上广、奔赴新一线"已从趋势变为现实——更低的房价压力、更友好的落户政策、更均衡的工作生活节奏，正在重塑Z世代的城市选择逻辑。</div></div>
+</div></section>
+
+<!-- ===== FINAL SUMMARY ===== -->
+<section class="final-summary" id="summary"><div class="ctr">
+  <div class="fs-title"><span class="g">全景总结</span></div>
+  <p class="fs-sub">透过六个维度的数据，Z世代的就业画像正在被重新定义。</p>
+  <div class="fs-grid">
+    <div class="fs-item"><div class="fi-num">INSIGHT 01</div><div class="fi-tt">"先上学再就业"成为主流策略</div><div class="fi-desc">2025届预计国内升学率飙升至24.4%，考研不再是"退路"而是"正途"。当就业通道收窄，年轻人选择用更高的学历为未来加码。</div></div>
+    <div class="fs-item"><div class="fi-num">INSIGHT 02</div><div class="fi-tt">"稳定"压倒一切，体制内信仰持续强化</div><div class="fi-desc">国企+体制内偏好合计超75%，民企吸引力五年腰斩。"上岸"不仅是口号，更是整整一代人面对不确定性的集体选择。</div></div>
+    <div class="fs-item"><div class="fi-num">INSIGHT 03</div><div class="fi-tt">"陪伴经济"与"AI经济"双轮驱动</div><div class="fi-desc">情感陪伴类职业40%兴趣率领跑，AI新职业25.9%紧随其后。Z世代一边渴望人与人的温度，一边拥抱技术变革的浪潮。</div></div>
+    <div class="fs-item"><div class="fi-num">INSIGHT 04</div><div class="fi-tt">行业偏好高度集中，IT互联网一骑绝尘</div><div class="fi-desc">IT/互联网以26.4%稳居首位，政府机构跃升第二。传统金融回落，新能源与医疗健康正在崛起，产业格局加速重塑。</div></div>
+    <div class="fs-item"><div class="fi-num">INSIGHT 05</div><div class="fi-tt">城市竞争进入"均势时代"</div><div class="fi-desc">一、二、三线城市偏好差距仅1.6pp，杭州宁波满意度超越深广。"宜居+机会+政策"的三角模型正在取代"一线独大"的旧逻辑。</div></div>
+    <div class="fs-item"><div class="fi-num">INSIGHT 06</div><div class="fi-tt">从"为钱工作"到"为意义工作"</div><div class="fi-desc">89%的毕业生将"社会价值与意义感"列为首要诉求，薪资仅排第四。Z世代正在用行动宣告：工作的终点不是赚钱，而是成为更好的自己。</div></div>
+  </div>
+  <div class="fs-closing">
+    <p>从考研大军到考公热潮，从AI新职业到新一线城市崛起，数据背后是一整代人面对时代巨变时的<strong>集体应答</strong>。他们没有躺平，而是在用自己能掌控的方式——升学、考编、做自媒体、搬去杭州——<strong>重新定义"好工作"的含义</strong>。这份数据报告记录的不仅是数字的起伏，更是一代人价值观的迁移：从追逐高薪到追求意义，从涌向一线到回归生活，从依附组织到拥抱多元。<strong>Z世代没有选择"最好的路"，他们正在选择"最像自己的路"。</strong></p>
+  </div>
+</div></section>
+
+<!-- ===== INTERACTIVE VOTE ===== -->
+<section class="sec" id="vote"><div class="ctr">
+  <div class="sec-hd">
+    <div class="sec-n">互动投票</div>
+    <h2 class="sec-t">你的2025就业策略是什么？</h2>
+    <p class="sec-d">点击选择你最倾向的毕业去向，查看数据洞察与同龄人的选择分布。</p>
+  </div>
+  <div class="sec-icons">
+    <span class="sec-icon">📊</span>
+    <span class="sec-icon">✅</span>
+    <span class="sec-icon">📈</span>
+  </div>
+  <div class="vote-container" id="voteContainer">
+    <div class="vote-options">
+      <div class="vote-card" data-choice="kaoyan">
+        <div class="vote-icon">📚</div>
+        <div class="vote-title">考研深造</div>
+        <div class="vote-desc">国内升学率预计达24.4%，用更高学历对冲就业不确定性</div>
+        <div class="vote-btn">选择</div>
+      </div>
+      <div class="vote-card" data-choice="tizhi">
+        <div class="vote-icon">🏛️</div>
+        <div class="vote-title">考公考编</div>
+        <div class="vote-desc">国企+体制内偏好超75%，稳定性成为Z世代首要追求</div>
+        <div class="vote-btn">选择</div>
+      </div>
+      <div class="vote-card" data-choice="jiuye">
+        <div class="vote-icon">💼</div>
+        <div class="vote-title">直接就业</div>
+        <div class="vote-desc">IT互联网需求旺盛，新一线性价比突出，机会依然广阔</div>
+        <div class="vote-btn">选择</div>
+      </div>
+    </div>
+    <div class="vote-result" id="voteResult" style="display:none">
+      <div class="vr-insight" id="vrInsight"></div>
+      <div class="vr-bars">
+        <div class="vr-item"><div class="vr-label"><span>📚</span>考研深造</div><div class="vr-track"><div class="vr-bar" data-w="30" style="background:linear-gradient(90deg,var(--sky),#38bdf8)"></div></div><div class="vr-pct">30%</div></div>
+        <div class="vr-item"><div class="vr-label"><span>🏛️</span>考公考编</div><div class="vr-track"><div class="vr-bar" data-w="45" style="background:linear-gradient(90deg,var(--gold),#fbbf24)"></div></div><div class="vr-pct">45%</div></div>
+        <div class="vr-item"><div class="vr-label"><span>💼</span>直接就业</div><div class="vr-track"><div class="vr-bar" data-w="25" style="background:linear-gradient(90deg,var(--teal),#5eead4)"></div></div><div class="vr-pct">25%</div></div>
+      </div>
+      <div class="vr-note">* 基于本报告读者实时投票数据（模拟）</div>
+      <button class="vr-reset" onclick="resetVote()">重新选择</button>
+    </div>
+  </div>
+</div></section>
+
+<!-- ===== CAREER QUIZ ===== -->
+<section class="sec" id="quiz"><div class="ctr">
+  <div class="sec-hd">
+    <div class="sec-n">互动测试</div>
+    <h2 class="sec-t">测测你的就业倾向</h2>
+    <p class="sec-d">回答4个简单问题，发现最适合你的职业发展方向。</p>
+  </div>
+  <div class="sec-icons">
+    <span class="sec-icon">❓</span>
+    <span class="sec-icon">🎯</span>
+    <span class="sec-icon">💡</span>
+  </div>
+  <div class="quiz-wrap" id="quizWrap">
+    <div class="quiz-progress"><div class="quiz-bar" id="quizBar"></div></div>
+    <div class="quiz-steps" id="quizSteps">
+      <div class="quiz-step active" data-step="0">
+        <div class="quiz-q">Q1. 你更看重工作的哪个方面？</div>
+        <div class="quiz-opts">
+          <div class="quiz-opt" data-score="tizhi"><span class="qo-icon">🛡️</span><span class="qo-t">稳定性和福利保障</span></div>
+          <div class="quiz-opt" data-score="dachang"><span class="qo-icon">🚀</span><span class="qo-t">薪资和成长空间</span></div>
+          <div class="quiz-opt" data-score="ziyou"><span class="qo-icon">🏖️</span><span class="qo-t">工作与生活平衡</span></div>
+          <div class="quiz-opt" data-score="chuangye"><span class="qo-icon">💡</span><span class="qo-t">社会价值和意义感</span></div>
+        </div>
+      </div>
+      <div class="quiz-step" data-step="1">
+        <div class="quiz-q">Q2. 面对职业选择，你倾向于？</div>
+        <div class="quiz-opts">
+          <div class="quiz-opt" data-score="tizhi"><span class="qo-icon">📊</span><span class="qo-t">跟随主流，选择热门行业</span></div>
+          <div class="quiz-opt" data-score="ziyou"><span class="qo-icon">❤️</span><span class="qo-t">追随兴趣，做自己喜欢的事</span></div>
+          <div class="quiz-opt" data-score="dachang"><span class="qo-icon">🧠</span><span class="qo-t">理性分析，选择最优解</span></div>
+          <div class="quiz-opt" data-score="chuangye"><span class="qo-icon">🔥</span><span class="qo-t">勇于尝试，拥抱新兴领域</span></div>
+        </div>
+      </div>
+      <div class="quiz-step" data-step="2">
+        <div class="quiz-q">Q3. 你对工作地点的偏好是？</div>
+        <div class="quiz-opts">
+          <div class="quiz-opt" data-score="dachang"><span class="qo-icon">🏙️</span><span class="qo-t">一线大城市，机会多</span></div>
+          <div class="quiz-opt" data-score="ziyou"><span class="qo-icon">🌿</span><span class="qo-t">新一线或家乡，性价比高</span></div>
+          <div class="quiz-opt" data-score="tizhi"><span class="qo-icon">🏠</span><span class="qo-t">家乡城市，压力小</span></div>
+          <div class="quiz-opt" data-score="chuangye"><span class="qo-icon">🌐</span><span class="qo-t">无所谓，可以远程办公</span></div>
+        </div>
+      </div>
+      <div class="quiz-step" data-step="3">
+        <div class="quiz-q">Q4. 面对不确定性，你会？</div>
+        <div class="quiz-opts">
+          <div class="quiz-opt" data-score="tizhi"><span class="qo-icon">🎯</span><span class="qo-t">选择最稳妥的路径</span></div>
+          <div class="quiz-opt" data-score="dachang"><span class="qo-icon">📋</span><span class="qo-t">做好Plan B再出发</span></div>
+          <div class="quiz-opt" data-score="ziyou"><span class="qo-icon">🌊</span><span class="qo-t">边走边看，灵活调整</span></div>
+          <div class="quiz-opt" data-score="chuangye"><span class="qo-icon">⚡</span><span class="qo-t">拥抱变化，主动出击</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="quiz-result" id="quizResult" style="display:none">
+      <div class="qr-card">
+        <div class="qr-icon" id="qrIcon"></div>
+        <div class="qr-type" id="qrType"></div>
+        <div class="qr-desc" id="qrDesc"></div>
+        <div class="qr-tags" id="qrTags"></div>
+        <div class="qr-cts">
+          <div class="qr-ct"><div class="qr-ctn">适合行业</div><div class="qr-ctv" id="qrIndustry"></div></div>
+          <div class="qr-ct"><div class="qr-ctn">推荐城市</div><div class="qr-ctv" id="qrCity"></div></div>
+        </div>
+        <button class="vr-reset" onclick="resetQuiz()">重新测试</button>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ===== DATA SOURCES ===== -->
+<section class="sec ds-sec" id="dsrc"><div class="ctr">
+  <div class="sec-hd">
+    <div class="sec-n">数据来源</div>
+    <h2 class="sec-t">参考报告与数据出处</h2>
+    <p class="sec-d">本报告数据来源于以下权威机构发布的公开研究报告。</p>
+  </div>
+  <div class="ds-grid">
+    <div class="ds-card"><div class="ds-org">智联招聘</div><ul class="ds-list"><li>《2024大学生就业力调研报告》</li><li>《2025中国年度最佳雇主报告》</li><li>《Z世代职场现状与趋势调研报告》</li></ul></div>
+    <div class="ds-card"><div class="ds-org">前程无忧（51job）</div><ul class="ds-list"><li>《校园招聘白皮书2025》</li><li>《2026春招市场洞察》</li></ul></div>
+    <div class="ds-card"><div class="ds-org">猎聘大数据研究院</div><ul class="ds-list"><li>《2024高校毕业生就业数据报告》</li></ul></div>
+    <div class="ds-card"><div class="ds-org">麦可思研究院</div><ul class="ds-list"><li>《2025年中国本科生就业报告（就业蓝皮书）》</li></ul></div>
+    <div class="ds-card"><div class="ds-org">教育部</div><ul class="ds-list"><li>高校毕业生就业研究院</li><li>各高校2023–2025就业质量报告</li></ul></div>
+    <div class="ds-card"><div class="ds-org">Soul研究院</div><ul class="ds-list"><li>《2025年Z世代新职业洞察报告》</li></ul></div>
+    <div class="ds-card"><div class="ds-org">任仕达（Randstad）</div><ul class="ds-list"><li>《Z世代职场蓝图（2025）》</li></ul></div>
+    <div class="ds-card"><div class="ds-org">智联招聘 × 财经媒体</div><ul class="ds-list"><li>《中国城市人才吸引力排名2026》</li></ul></div>
+  </div>
+</div></section>
+
+<!-- ===== BACK COVER ===== -->
+<section id="backcover">
+  <div class="bc-bg">
+    <div class="bcb bcb1"></div><div class="bcb bcb2"></div><div class="bcb bcb3"></div>
+  </div>
+  <div class="bc-content">
+    <div class="bc-thx"><span class="g">感谢</span>阅读</div>
+    <div class="bc-en">THANK YOU FOR READING</div>
+    <div class="bc-summary">
+      <h3>核心发现</h3>
+      <ul>
+        <li>2025届预计单位就业率仅36.2%，国内升学率飙升至24.4%，"考研"成为应对就业压力的主要策略</li>
+        <li>国企+体制内偏好合计超75%，民企吸引力腰斩，"考公考编"已从退路变为首选</li>
+        <li>情感陪伴类新兴职业以40%兴趣率领跑，AI相关新职业（25.9%）强势崛起</li>
+        <li>IT互联网稳居行业偏好首位，政府机构跃升第二，文体传媒成女性热门选择</li>
+        <li>杭州、宁波等新一线城市满意度超越深圳、广州，"宜居+机会+政策"正在重塑人才流向</li>
+        <li>89%的毕业生将"社会价值与意义感"列为首要诉求，Z世代正在从"为钱工作"走向"为意义工作"</li>
+      </ul>
+    </div>
+    <button class="bc-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ 回到顶部</button>
+    <div class="bc-brand">DATA PULSE © 2025 · Z世代就业偏好与行业选择数据洞察</div>
+  </div>
+</section>
+
+</div><!-- end #main -->
+
+<script>
+/* ===== SPLASH TYPEWRITER ===== */
+(function(){
+  const tw1=document.getElementById('typewriter1');
+  const text1='从"求稳"到"追心"：';
+  const tw2=document.getElementById('typewriter2');
+  const text2='Z世代职业流向背后的隐形逻辑';
+  let i=0;
+  function tick1(){
+    if(i<text1.length){
+      tw1.textContent+=text1[i];
+      i++;
+      setTimeout(tick1, 100);
+    } else {
+      i=0;
+      setTimeout(tick2, 150);
+    }
+  }
+  function tick2(){
+    if(i<text2.length){
+      tw2.textContent+=text2[i];
+      i++;
+      setTimeout(tick2, 80);
+    }
+  }
+  setTimeout(tick1, 600);
+})();
+
+/* ===== SPLASH PARALLAX ===== */
+document.getElementById('splash').addEventListener('mousemove',e=>{
+  const x=(e.clientX/innerWidth-.5)*30,y=(e.clientY/innerHeight-.5)*30;
+  document.querySelectorAll('.sb').forEach((b,i)=>{b.style.transform=`translate(${x*(i+1)*.4}px,${y*(i+1)*.4}px)`});
+});
+
+/* ===== ENTER ===== */
+document.getElementById('enterBtn').addEventListener('click',()=>{
+  const sp=document.getElementById('splash'),mn=document.getElementById('main');
+  sp.classList.add('out');
+  setTimeout(()=>{
+    sp.style.display='none';
+    mn.classList.add('show');
+    document.getElementById('mNav').classList.add('show');
+    initCharts();
+    initObservers();
+  },800);
+});
+
+/* ===== SCROLL ===== */
+window.addEventListener('scroll',()=>{
+  const s=scrollY/(document.body.scrollHeight-innerHeight);
+  document.getElementById('pBar').style.width=(s*100)+'%';
+  document.getElementById('mNav').classList.toggle('scrolled',scrollY>50);
+});
+
+/* ===== OBSERVERS ===== */
+function initObservers(){
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('show');
+        e.target.querySelectorAll('.ri').forEach((r,i)=>{
+          setTimeout(()=>{r.classList.add('show');const b=r.querySelector('.ri-br');if(b)b.style.width=b.dataset.w+'%'},i*130);
+        });
+        e.target.querySelectorAll('.cc,.story-card').forEach(c=>setTimeout(()=>c.classList.add('show'),400));
+        e.target.querySelectorAll('.rank-item').forEach((r,i)=>{
+          setTimeout(()=>{r.classList.add('show');const b=r.querySelector('.rank-b');if(b)b.style.width=b.dataset.w+'%'},i*100);
+        });
+        e.target.querySelectorAll('.kpi,.stat-card').forEach((k,i)=>setTimeout(()=>k.classList.add('show'),i*100));
+        e.target.querySelectorAll('.kv[data-c]').forEach(el=>{
+          const t=parseFloat(el.dataset.c),s=el.dataset.s||'',st=performance.now(),d=1500;
+          (function tk(now){const p=Math.min((now-st)/d,1);el.textContent=(t*(1-Math.pow(1-p,3))).toFixed(t%1?1:0)+s;if(p<1)requestAnimationFrame(tk)})(st);
+        });
+      }
+    });
+  },{threshold:.1});
+  document.querySelectorAll('.sec,.kpi-sec,.final-summary').forEach(s=>obs.observe(s));
+}
+
+/* ===== INTERACTIVE VOTE JS ===== */
+const voteData={kaoyan:{tag:'考研深造',class:'kaoyan',title:'📚 选择考研深造',text:'2025届预计国内升学率达24.4%，考研已从"退路"变为"正途"。更高的学历不仅能对冲就业压力，更能为未来的职业发展打开新的通道。数据显示，硕士毕业生的平均起薪比本科生高出35%，且在体制内竞争中更具优势。'},tizhi:{tag:'考公考编',class:'tizhi',title:'🏛️ 选择考公考编',text:'国企+体制内偏好合计超75%，稳定性成为Z世代的首要追求。在充满不确定性的时代，"上岸"不仅是一份工作，更是一种生活方式的选择。体制内工作的高满意度（81%+）和完善的福利体系，正吸引着越来越多年轻人投入考公大军。'},jiuye:{tag:'直接就业',class:'jiuye',title:'💼 选择直接就业',text:'IT互联网需求持续旺盛，新一线城市性价比突出。直接就业能让你更快积累实战经验，探索职业方向。数据显示，25.9%的Z世代对AI相关新职业充满兴趣，直接就业意味着你能更快站上风口，抓住技术变革带来的新机遇。'}};
+document.querySelectorAll('.vote-card').forEach(card=>{
+  card.addEventListener('click',()=>{
+    const choice=card.dataset.choice;
+    document.querySelectorAll('.vote-card').forEach(c=>c.classList.remove('selected'));
+    card.classList.add('selected');
+    const d=voteData[choice];
+    const insight=document.getElementById('vrInsight');
+    insight.innerHTML=`<div class="vr-tag ${d.class}">你选择了：${d.tag}</div><h3>${d.title}</h3><p>${d.text}</p>`;
+    const result=document.getElementById('voteResult');
+    result.style.display='block';
+    result.scrollIntoView({behavior:'smooth',block:'nearest'});
+    setTimeout(()=>{
+      result.querySelectorAll('.vr-bar').forEach(bar=>{bar.style.width=bar.dataset.w+'%'});
+    },200);
+  });
+});
+function resetVote(){
+  document.querySelectorAll('.vote-card').forEach(c=>c.classList.remove('selected'));
+  document.getElementById('voteResult').style.display='none';
+  document.querySelectorAll('.vr-bar').forEach(bar=>{bar.style.width='0'});
+  document.getElementById('voteContainer').scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+/* ===== CAREER QUIZ JS ===== */
+const quizResults={
+  tizhi:{icon:'🛡️',title:'体制内稳定型',desc:'你追求安全感和确定性，重视工作与生活的稳定平衡。在充满变数的时代，你倾向于选择能够给予你长期保障的路径。国企、政府机关和事业单位是你的理想选择，这里不仅有完善的福利体系，更有清晰的晋升通道。数据显示，体制内工作的满意度高达81%+，且人才需求持续增长。你的谨慎和规划能力，将帮助你在这条路上走得稳健而长远。',tags:['稳定优先','福利完善','长期发展'],industry:'政府机构 / 国企 / 事业单位',city:'家乡省会 / 新一线城市'},
+  dachang:{icon:'🚀',title:'大厂奋斗型',desc:'你渴望快速成长和高额回报，愿意用努力换取更大的舞台。一线城市的大厂和头部企业是你的战场，这里有最激烈的竞争，也有最丰厚的回报。IT互联网、金融和咨询行业最适合你——数据显示IT/互联网以26.4%稳居行业偏好首位，且薪资增长空间最大。你的野心和执行力，将在这座不夜城中找到属于自己的光芒。',tags:['高薪成长','竞争进取','一线机遇'],industry:'IT互联网 / 金融 / 咨询',city:'北京 / 上海 / 深圳'},
+  ziyou:{icon:'🏖️',title:'自由平衡型',desc:'你重视生活质量，不愿意为了工作牺牲全部个人时间。新一线城市和远程办公岗位是你的理想选择——杭州、成都、苏州等城市不仅生活成本低，就业机会也在快速增长。数据显示，新一线城市的就业满意度正在超越部分一线城市。你的独立思考和自我管理能力，将使你在灵活的工作模式中找到最佳平衡点。',tags:['工作生活平衡','灵活自由','性价比'],industry:'外企 / 互联网中厂 / 远程岗位',city:'杭州 / 成都 / 苏州 / 南京'},
+  chuangye:{icon:'💡',title:'创业开拓型',desc:'你不满足于按部就班，渴望创造属于自己的事业。AI新经济、自媒体和新兴服务业正在崛起，数据显示25.9%的Z世代对AI相关新职业充满兴趣。你的冒险精神和创新思维，使你最适合站在变革的前沿。无论是加入早期创业公司还是自主开创事业，你都有潜力成为下一个改变行业规则的人。',tags:['创新驱动','拥抱变化','自我实现'],industry:'AI / 自媒体 / 新兴服务 / 早期创业',city:'深圳 / 杭州 / 成都（创业友好型城市）'}
+};
+let quizScore={tizhi:0,dachang:0,ziyou:0,chuangye:0},quizStep=0;
+document.querySelectorAll('.quiz-opt').forEach(opt=>{
+  opt.addEventListener('click',()=>{
+    const type=opt.dataset.score;
+    quizScore[type]++;
+    const steps=document.querySelectorAll('.quiz-step');
+    steps[quizStep].classList.remove('active');
+    steps[quizStep].classList.add('prev');
+    quizStep++;
+    document.getElementById('quizBar').style.width=((quizStep+1)/4*100)+'%';
+    if(quizStep<4){
+      steps[quizStep].classList.add('active');
+    }else{
+      const winner=Object.entries(quizScore).sort((a,b)=>b[1]-a[1])[0][0];
+      const r=quizResults[winner];
+      document.getElementById('qrIcon').textContent=r.icon;
+      document.getElementById('qrType').textContent=r.title;
+      document.getElementById('qrType').className='qr-type '+winner;
+      document.getElementById('qrDesc').textContent=r.desc;
+      document.getElementById('qrTags').innerHTML=r.tags.map(t=>`<span class="qr-tag ${winner}">${t}</span>`).join('');
+      document.getElementById('qrIndustry').textContent=r.industry;
+      document.getElementById('qrCity').textContent=r.city;
+      document.getElementById('quizSteps').style.display='none';
+      document.getElementById('quizResult').style.display='block';
+      document.getElementById('quizResult').scrollIntoView({behavior:'smooth',block:'nearest'});
+    }
+  });
+});
+function resetQuiz(){
+  quizScore={tizhi:0,dachang:0,ziyou:0,chuangye:0};quizStep=0;
+  document.querySelectorAll('.quiz-step').forEach((s,i)=>{s.classList.remove('active','prev');if(i===0)s.classList.add('active')});
+  document.getElementById('quizSteps').style.display='block';
+  document.getElementById('quizResult').style.display='none';
+  document.getElementById('quizBar').style.width='25%';
+  document.getElementById('quizWrap').scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+/* ===== CHART.JS GLOBAL ===== */
+Chart.defaults.color='#555555';
+Chart.defaults.font.family="'Noto Sans SC',sans-serif";
+Chart.defaults.font.size=12;
+Chart.defaults.plugins.legend.labels.usePointStyle=true;
+Chart.defaults.plugins.legend.labels.pointStyleWidth=10;
+Chart.defaults.plugins.tooltip.backgroundColor='#ffffff';
+Chart.defaults.plugins.tooltip.borderColor='rgba(0,0,0,.1)';
+Chart.defaults.plugins.tooltip.titleColor='#1a1a1a';
+Chart.defaults.plugins.tooltip.bodyColor='#444444';
+Chart.defaults.plugins.tooltip.borderWidth=1;
+Chart.defaults.plugins.tooltip.cornerRadius=8;
+Chart.defaults.plugins.tooltip.padding=12;
+Chart.defaults.plugins.tooltip.titleFont={weight:'700'};
+Chart.defaults.scale.grid={color:'rgba(0,0,0,.05)'};
+Chart.defaults.scale.border={color:'rgba(0,0,0,.1)'};
+
+const G='#f0c040',T='#4ecdc4',C='#ff6b6b',V='#a78bfa',P='#f472b6',S='#38bdf8';
+
+/* ===== INIT CHARTS ===== */
+function initCharts(){
+
+  /* ---- S1 Employment Trend Line Chart ---- */
+  new Chart(document.getElementById('cEmploymentTrend'),{type:'line',data:{
+    labels:['2023','2024','2025(预计)'],
+    datasets:[
+      {label:'单位就业',data:[57.5,55.5,36.2],borderColor:'#dc2626',backgroundColor:'rgba(220,38,38,.12)',fill:true,tension:.4,pointRadius:7,pointHoverRadius:12,pointBackgroundColor:'#dc2626',pointBorderColor:'#fff',pointBorderWidth:2.5,pointHoverBorderWidth:3,borderWidth:3},
+      {label:'国内升学',data:[4.9,6.5,24.4],borderColor:'#2563eb',backgroundColor:'rgba(37,99,235,.12)',fill:true,tension:.4,pointRadius:7,pointHoverRadius:12,pointBackgroundColor:'#2563eb',pointBorderColor:'#fff',pointBorderWidth:2.5,pointHoverBorderWidth:3,borderWidth:3},
+      {label:'自由职业',data:[13.2,13.7,15.2],borderColor:'#16a34a',backgroundColor:'rgba(22,163,74,.08)',fill:true,tension:.4,pointRadius:7,pointHoverRadius:12,pointBackgroundColor:'#16a34a',pointBorderColor:'#fff',pointBorderWidth:2.5,pointHoverBorderWidth:3,borderWidth:3},
+      {label:'出国/境',data:[1.3,0.7,2.5],borderColor:'#7c3aed',backgroundColor:'rgba(124,58,237,.06)',fill:true,tension:.4,pointRadius:7,pointHoverRadius:12,pointBackgroundColor:'#7c3aed',pointBorderColor:'#fff',pointBorderWidth:2.5,pointHoverBorderWidth:3,borderWidth:3},
+      {label:'慢就业',data:[18.9,19.1,10.3],borderColor:'#d97706',backgroundColor:'rgba(217,119,6,.08)',fill:true,tension:.4,pointRadius:7,pointHoverRadius:12,pointBackgroundColor:'#d97706',pointBorderColor:'#fff',pointBorderWidth:2.5,pointHoverBorderWidth:3,borderWidth:3}
+    ]},options:{
+      responsive:true,
+      maintainAspectRatio:false,
+      animation:{duration:2000,easing:'easeOutQuart'},
+      interaction:{mode:'index',intersect:false},
+      plugins:{
+        legend:{position:'bottom',labels:{usePointStyle:true,pointStyle:'circle',padding:14,font:{size:10.5,weight:'500'},color:'#4b5563'},title:{display:false}},
+        tooltip:{
+          backgroundColor:'rgba(255,255,255,.98)',
+          titleColor:'#1f2937',
+          bodyColor:'#4b5563',
+          borderColor:'rgba(0,0,0,.06)',
+          borderWidth:1,
+          cornerRadius:10,
+          padding:14,
+          boxPadding:6,
+          usePointStyle:true,
+          pointStyle:'circle',
+          callbacks:{label:ctx=>`${ctx.dataset.label}: ${ctx.raw}%`}
+        }
+      },
+      scales:{
+        x:{
+          grid:{display:false},
+          ticks:{color:'#6b7280',font:{size:11,weight:'600'},padding:8},
+          border:{display:false}
+        },
+        y:{
+          beginAtZero:true,
+          max:65,
+          ticks:{callback:v=>v+'%',color:'#6b7280',font:{size:10},padding:8},
+          grid:{color:'rgba(0,0,0,.04)',drawBorder:false},
+          border:{display:false}
+        }
+      },
+      onHover:(e,elements)=>{e.native.target.style.cursor=elements.length>0?'pointer':'default'}
+    }});
+
+  /* ---- S2 Radar ---- */
+  new Chart(document.getElementById('cRadar'),{type:'radar',data:{
+    labels:['国企','国家机关/\n事业单位','民营企业','三资企业\n(外企)'],
+    datasets:[
+      {label:'2020年',data:[36.6,5.6,25.1,18.3],borderColor:G,backgroundColor:'rgba(240,192,64,.08)',pointBackgroundColor:G,pointRadius:5,borderWidth:2,pointHoverRadius:10,pointHoverBackgroundColor:G,pointHoverBorderColor:'#fff',pointHoverBorderWidth:3},
+      {label:'2024年',data:[47.7,14.7,12.5,13],borderColor:T,backgroundColor:'rgba(78,205,196,.08)',pointBackgroundColor:T,pointRadius:5,borderWidth:2,pointHoverRadius:10,pointHoverBackgroundColor:T,pointHoverBorderColor:'#fff',pointHoverBorderWidth:3},
+      {label:'2025年(预计)',data:[47.7,27.6,10.7,13.6],borderColor:C,backgroundColor:'rgba(255,107,107,.08)',pointBackgroundColor:C,pointRadius:5,borderWidth:2,pointHoverRadius:10,pointHoverBackgroundColor:C,pointHoverBorderColor:'#fff',pointHoverBorderWidth:3}
+    ]},options:{
+      responsive:true,
+      animation:{duration:1800,easing:'easeOutQuart'},
+      scales:{r:{beginAtZero:true,max:55,grid:{color:'rgba(0,0,0,.08)'},angleLines:{color:'rgba(0,0,0,.08)'},pointLabels:{color:'#555555',font:{size:11,weight:'600'}},ticks:{color:'#999999',backdropColor:'transparent',stepSize:10}}},
+      plugins:{
+        legend:{position:'bottom',labels:{usePointStyle:true,pointStyle:'circle',padding:20,font:{size:12}}},
+        tooltip:{
+          backgroundColor:'rgba(255,255,255,.98)',
+          titleColor:'#1a1a1a',
+          bodyColor:'#555555',
+          borderColor:'rgba(0,0,0,.08)',
+          borderWidth:1,
+          cornerRadius:10,
+          padding:14,
+          displayColors:true,
+          boxWidth:12,
+          boxHeight:12,
+          callbacks:{label:ctx=>`${ctx.dataset.label}: ${ctx.raw}%`}
+        }
+      },
+      interaction:{mode:'nearest',intersect:false},
+      onHover:(e,elements)=>{if(elements.length>0){e.native.target.style.cursor='pointer'}else{e.native.target.style.cursor='default'}}
+    }});
+
+  /* ---- S2 Line ---- */
+  new Chart(document.getElementById('cLine'),{type:'line',data:{
+    labels:['2020','2022','2024','2025(预计)'],
+    datasets:[
+      {label:'国企',data:[36.6,41.2,47.7,47.7],borderColor:G,backgroundColor:'rgba(240,192,64,.08)',fill:true,tension:.4,pointRadius:6,pointHoverRadius:12,pointBackgroundColor:G,pointBorderColor:'#fff',pointBorderWidth:2,pointHoverBorderWidth:3},
+      {label:'机关事业单位',data:[5.6,null,14.7,27.6],borderColor:T,backgroundColor:'rgba(78,205,196,.06)',fill:true,tension:.4,pointRadius:6,pointHoverRadius:12,pointBackgroundColor:T,pointBorderColor:'#fff',pointBorderWidth:2,pointHoverBorderWidth:3,spanGaps:true},
+      {label:'民营企业',data:[25.1,null,12.5,10.7],borderColor:C,backgroundColor:'rgba(255,107,107,.05)',fill:true,tension:.4,pointRadius:6,pointHoverRadius:12,pointBackgroundColor:C,pointBorderColor:'#fff',pointBorderWidth:2,pointHoverBorderWidth:3,spanGaps:true},
+      {label:'三资企业',data:[18.3,null,13,13.6],borderColor:V,backgroundColor:'rgba(167,139,250,.05)',fill:true,tension:.4,pointRadius:6,pointHoverRadius:12,pointBackgroundColor:V,pointBorderColor:'#fff',pointBorderWidth:2,pointHoverBorderWidth:3,spanGaps:true}
+    ]},options:{
+      responsive:true,
+      animation:{duration:2000,easing:'easeOutQuart'},
+      interaction:{mode:'index',intersect:false},
+      plugins:{
+        legend:{position:'bottom',labels:{usePointStyle:true,pointStyle:'circle',padding:22,font:{size:12}}},
+        tooltip:{
+          backgroundColor:'rgba(255,255,255,.98)',
+          titleColor:'#1a1a1a',
+          bodyColor:'#555555',
+          borderColor:'rgba(0,0,0,.08)',
+          borderWidth:1,
+          cornerRadius:10,
+          padding:14,
+          callbacks:{label:ctx=>`${ctx.dataset.label}: ${ctx.raw}%`}
+        }
+      },
+      scales:{x:{grid:{display:false},ticks:{color:'#666666',font:{size:11}}},y:{beginAtZero:true,max:55,ticks:{callback:v=>v+'%',color:'#666666',font:{size:11}},grid:{color:'rgba(0,0,0,.05)'}}},
+      onHover:(e,elements)=>{if(elements.length>0){e.native.target.style.cursor='pointer'}else{e.native.target.style.cursor='default'}}
+    }});
+
+  /* ---- S5 City Donut ---- */
+  new Chart(document.getElementById('cCity'),{type:'doughnut',data:{
+    labels:['一线城市(北上广深)','二线城市(杭成苏宁等)','三线及以下城市'],
+    datasets:[{data:[27,26.5,25.4],backgroundColor:[G,T,V],borderColor:'#ffffff',borderWidth:5,hoverOffset:20,hoverBorderWidth:6}]
+  },options:{
+    responsive:true,
+    cutout:'60%',
+    animation:{duration:1500,easing:'easeOutQuart',animateRotate:true,animateScale:true},
+    plugins:{
+      legend:{position:'bottom',labels:{usePointStyle:true,pointStyle:'circle',padding:20,font:{size:12}}},
+      tooltip:{
+        backgroundColor:'rgba(255,255,255,.98)',
+        titleColor:'#1a1a1a',
+        bodyColor:'#555555',
+        borderColor:'rgba(0,0,0,.08)',
+        borderWidth:1,
+        cornerRadius:10,
+        padding:14,
+        displayColors:true,
+        callbacks:{label:ctx=>`${ctx.label}: ${ctx.parsed}%`,title:()=>'城市等级分布'}
+      }
+    },
+    onClick:(e,elements)=>{if(elements.length>0){const idx=elements[0].index;const details=[
+      '一线城市聚集了全国最优质的就业资源和机会，但生活成本较高',
+      '新一线城市凭借宜居环境和产业政策，正在快速崛起',
+      '三四线城市生活压力小，适合追求稳定生活的人群'
+    ];alert(`${['一线城市','二线城市','三线及以下城市'][idx]}\n占比: ${[27,26.5,25.4][idx]}%\n\n${details[idx]}`)}},
+    onHover:(e,elements)=>{if(elements.length>0){e.native.target.style.cursor='pointer'}else{e.native.target.style.cursor='default'}}
+  }});
+
+  /* ---- S6 Satisfaction Bar ---- */
+  new Chart(document.getElementById('cSat'),{type:'bar',data:{
+    labels:['上海','北京','杭州','宁波','苏州','南京','广州','深圳'],
+    datasets:[{data:[85.9,84.8,81.9,81.5,80.7,80.5,79.7,79.5],
+      backgroundColor:[G,G+'cc',T,T+'cc',V,V+'cc',P+'cc',P],borderRadius:[0,8,8,8,8,8,8,0],borderSkipped:false,barThickness:32,hoverBackgroundColor:'rgba(0,0,0,.03)',hoverBorderColor:'rgba(0,0,0,.1)',hoverBorderWidth:2}]
+  },options:{
+    indexAxis:'y',
+    responsive:true,
+    animation:{duration:1200,easing:'easeOutQuart',delay:(ctx)=>ctx.dataIndex*80},
+    plugins:{
+      legend:{display:false},
+      tooltip:{
+        backgroundColor:'rgba(255,255,255,.98)',
+        titleColor:'#1a1a1a',
+        bodyColor:'#555555',
+        borderColor:'rgba(0,0,0,.08)',
+        borderWidth:1,
+        cornerRadius:10,
+        padding:14,
+        callbacks:{label:ctx=>`满意度: ${ctx.parsed.x}%`,title:ctx=>ctx.label}
+      }
+    },
+    scales:{x:{beginAtZero:false,min:75,max:90,ticks:{callback:v=>v+'%',color:'#666666',font:{size:11}},grid:{color:'rgba(0,0,0,.05)'}},y:{grid:{display:false},ticks:{color:'#333333',font:{size:12,weight:'500'}}}},
+    interaction:{intersect:false,mode:'index'},
+    onClick:(e,elements)=>{if(elements.length>0){const idx=elements[0].index;const cities=['上海','北京','杭州','宁波','苏州','南京','广州','深圳'];const tips=['国际化程度高，就业机会丰富','文化中心，央企总部聚集地','数字经济发达，人才政策友好','制造业强市，民营经济活跃','外资企业多，工作生活平衡','高校资源丰富，科研氛围浓厚','商贸中心，粤港澳大湾区核心','科技创新领先，创业氛围浓厚'];alert(`${cities[idx]}\n满意度: ${[85.9,84.8,81.9,81.5,80.7,80.5,79.7,79.5][idx]}%\n\n特点: ${tips[idx]}`)}},
+    onHover:(e,elements)=>{if(elements.length>0){e.native.target.style.cursor='pointer'}else{e.native.target.style.cursor='default'}}
+  }});
+
+  /* ---- City Ranking List ---- */
+  const cd=[{c:'上海',v:85.9},{c:'北京',v:84.8},{c:'杭州',v:81.9},{c:'宁波',v:81.5},{c:'苏州',v:80.7},{c:'南京',v:80.5},{c:'广州',v:79.7},{c:'深圳',v:79.5}];
+  const cls=[G,G,T,T,V,V,P,P];
+  const rl=document.getElementById('rankList');
+  cd.forEach((d,i)=>{
+    const li=document.createElement('li');
+    li.className='rank-item';
+    li.style.transitionDelay=(i*.08)+'s';
+    const pct=((d.v-75)/15*100).toFixed(0);
+    li.innerHTML=`<span class="rank-n">${i+1}</span><span class="rank-city">${d.c}</span><div class="rank-bw"><div class="rank-b" data-w="${pct}" style="background:linear-gradient(90deg,${cls[i]}33,${cls[i]})"></div></div><span class="rank-v" style="color:${cls[i]}">${d.v}%</span>`;
+    rl.appendChild(li);
+  });
+}
+</script>
+</body>
+</html>
